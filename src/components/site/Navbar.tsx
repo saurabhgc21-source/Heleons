@@ -28,16 +28,20 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled || megaOpen
-          ? "bg-white/90 backdrop-blur-xl border-b border-black/5"
-          : "bg-transparent"
+          ? "bg-white/90 backdrop-blur-xl border-b border-black/5 text-ink"
+          : "bg-transparent text-white"
       }`}
       onMouseLeave={() => setMegaOpen(false)}
     >
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-6 lg:px-10">
         <Link to="/" className="flex items-center gap-2 group">
           <span className="grid h-7 w-7 place-items-center rounded-sm bg-ink text-white font-display text-lg leading-none">v</span>
-          <span className="font-display text-2xl tracking-tight">vitala</span>
-          <span className="ml-1 hidden text-[10px] uppercase tracking-[0.2em] text-muted-foreground md:inline">Global</span>
+          <span className={`font-display text-2xl tracking-tight transition-colors duration-500 ${
+            scrolled || megaOpen ? "text-ink" : "text-white"
+          }`}>vitala</span>
+          <span className={`ml-1 hidden text-[10px] uppercase tracking-[0.2em] transition-colors duration-500 md:inline ${
+            scrolled || megaOpen ? "text-muted-foreground" : "text-white/70"
+          }`}>Global</span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
@@ -49,8 +53,12 @@ export function Navbar() {
             >
               <Link
                 to={item.to}
-                className="rounded-full px-4 py-2 text-sm font-medium text-ink/80 transition-colors hover:text-ink"
-                activeProps={{ className: "text-ink" }}
+                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-500 ${
+                  scrolled || megaOpen
+                    ? "text-ink/80 hover:text-ink"
+                    : "text-white/80 hover:text-white"
+                }`}
+                activeProps={{ className: scrolled || megaOpen ? "text-ink" : "text-white" }}
               >
                 {item.label}
               </Link>
@@ -70,7 +78,9 @@ export function Navbar() {
 
         <button
           aria-label="Open menu"
-          className="lg:hidden"
+          className={`lg:hidden transition-colors duration-500 ${
+            scrolled || megaOpen ? "text-ink" : "text-white"
+          }`}
           onClick={() => setMobileOpen((v) => !v)}
         >
           {mobileOpen ? <X /> : <Menu />}
