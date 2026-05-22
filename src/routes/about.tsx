@@ -10,12 +10,14 @@ function About() {
   return (
     <>
       <Seo title="About — Vitala Global" description="Vitala Global is a Geneva-headquartered consumer healthcare company building five trusted brands across 38 markets." />
-      <section className="bg-bone pt-40 pb-20 lg:pt-48">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
+      <section className="page-hero-panel relative overflow-hidden bg-ink text-white pt-40 pb-20 lg:pt-48">
+        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_rgba(140,220,64,0.18),_transparent_40%)]" />
+        <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
           <Reveal>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">About Vitala</p>
-            <h1 className="mt-4 max-w-5xl font-display text-6xl leading-[0.95] md:text-8xl">
-              A consumer healthcare company built around <span className="text-lime-dim">trust.</span>
+            <p className="page-hero-label">About Vitala</p>
+            <div className="hero-accent-line" />
+            <h1 className="mt-6 max-w-5xl hero-headline text-6xl leading-[0.95] md:text-8xl">
+              A consumer healthcare company built around <span className="text-lime">trust.</span>
             </h1>
           </Reveal>
         </div>

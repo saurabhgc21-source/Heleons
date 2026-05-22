@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { BRANDS } from "@/lib/brands";
+import { BRANDS, type Brand } from "@/lib/brands";
 
 const NAV = [
   { label: "About", to: "/about" },
@@ -11,6 +11,12 @@ const NAV = [
   { label: "Sustainability", to: "/sustainability" },
   { label: "Contact", to: "/contact" },
 ];
+
+const groupedBrandsByCategory = BRANDS.reduce<Record<string, Brand[]>>((acc, brand) => {
+  acc[brand.category] ??= [];
+  acc[brand.category].push(brand);
+  return acc;
+}, {});
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -53,12 +59,8 @@ export function Navbar() {
             >
               <Link
                 to={item.to}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-500 ${
-                  scrolled || megaOpen
-                    ? "text-ink/80 hover:text-ink"
-                    : "text-white/80 hover:text-white"
-                }`}
-                activeProps={{ className: scrolled || megaOpen ? "text-ink" : "text-white" }}
+                className={`nav-link ${scrolled || megaOpen ? "text-ink/80 hover:text-ink" : "text-white/80 hover:text-white"}`}
+                activeProps={{ className: "active" }}
               >
                 {item.label}
               </Link>
@@ -69,10 +71,10 @@ export function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <Link
             to="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-ink/85"
+            className="nav-cta"
           >
             Request a quote
-            <ArrowUpRight className="h-4 w-4 hover-arrow" />
+            <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 
@@ -108,29 +110,30 @@ export function Navbar() {
                   <ArrowUpRight className="h-4 w-4 hover-arrow" />
                 </Link>
               </div>
-              <div className="col-span-9 grid grid-cols-5 gap-4">
-                {BRANDS.map((b) => (
-                  <Link
-                    key={b.slug}
-                    to="/brands/$slug"
-                    params={{ slug: b.slug }}
-                    onClick={() => setMegaOpen(false)}
-                    className="group relative overflow-hidden rounded-lg border border-black/5 bg-bone p-4 transition-all hover:-translate-y-1 hover:shadow-xl"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden rounded">
-                      <img
-                        src={b.image}
-                        alt={b.name}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
+              <div className="col-span-9 grid gap-8 lg:grid-cols-3">
+                {Object.entries(groupedBrandsByCategory).map(([category, brands]) => (
+                  <div key={category} className="space-y-4 rounded-3xl bg-bone p-6 shadow-sm">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{category}</p>
+                    <div className="space-y-3">
+                      {brands.map((brand) => (
+                        <Link
+                          key={brand.slug}
+                          to="/brands/$slug"
+                          params={{ slug: brand.slug }}
+                          onClick={() => setMegaOpen(false)}
+                          className="group block rounded-2xl border border-black/10 bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lg"
+                        >
+                          <div className="flex items-center justify-between gap-3">
+                            <div>
+                              <p className="font-display text-base">{brand.name}</p>
+                              <p className="text-xs text-muted-foreground">{brand.short}</p>
+                            </div>
+                            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                          </div>
+                        </Link>
+                      ))}
                     </div>
-                    <div className="mt-3 flex items-baseline justify-between">
-                      <span className="font-display text-xl">{b.name}</span>
-                      <ArrowUpRight className="h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100" />
-                    </div>
-                    <p className="mt-1 text-xs leading-snug text-muted-foreground line-clamp-2">{b.short}</p>
-                  </Link>
+                  </div>
                 ))}
               </div>
             </div>
@@ -152,7 +155,7 @@ export function Navbar() {
                   key={item.to}
                   to={item.to}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-3 font-display text-2xl"
+                  className="nav-link block py-3 font-display text-2xl text-ink"
                 >
                   {item.label}
                 </Link>

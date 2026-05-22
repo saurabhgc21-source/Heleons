@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowUpRight, ChevronRight, Quote } from "lucide-react";
-import { BRANDS, getBrand, type Brand } from "@/lib/brands";
+import { BRANDS, getBrand, type Brand, type Product } from "@/lib/brands";
+import { OrderModal } from "@/components/site/OrderModal";
 import { Reveal } from "@/components/site/Reveal";
 import { Seo } from "@/lib/seo";
 
@@ -15,6 +17,23 @@ export const Route = createFileRoute("/brands/$slug")({
 
 function BrandPage() {
   const { brand } = Route.useLoaderData() as { brand: Brand };
+  const [openOrder, setOpenOrder] = useState(false);
+  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [quantities, setQuantities] = useState<Record<string, number>>(
+    () => Object.fromEntries(brand.products.map((product) => [product.name, 1])),
+  );
+
+  const handleQuantity = (product: Product, delta: number) => {
+    setQuantities((prev) => {
+      const current = prev[product.name] ?? 1;
+      return { ...prev, [product.name]: Math.max(1, current + delta) };
+    });
+  };
+
+  const handleOrder = (product: Product) => {
+    setActiveProduct(product);
+    setOpenOrder(true);
+  };
 
   return (
     <>
@@ -117,37 +136,57 @@ function BrandPage() {
             </div>
           </Reveal>
 
-          <div className="mt-16 space-y-24">
+          <div className="mt-16 grid gap-10 lg:grid-cols-2">
             {brand.products.map((p, i) => (
-              <Reveal key={p.name} delay={(i % 2) * 0.1}>
-                <div className={`grid items-center gap-10 lg:grid-cols-12 lg:gap-16 ${i % 2 ? "lg:[direction:rtl]" : ""}`}>
-                  <div className="lg:col-span-7 lg:[direction:ltr]">
-                    <div
-                      className="relative aspect-[4/3] overflow-hidden rounded-md"
-                      style={{ background: `linear-gradient(135deg, ${brand.accent}33, ${brand.accent}11)` }}
-                    >
-                      <img src={brand.image} alt={p.name} loading="lazy" className="h-full w-full object-cover mix-blend-multiply" />
+              <Reveal key={p.name} delay={(i % 2) * 0.08}>
+                <div className="group overflow-hidden rounded-[2rem] border border-black/10 bg-white shadow-xl transition-transform duration-500 hover:-translate-y-1 hover:shadow-2xl">
+                  <div className="grid gap-6 lg:grid-cols-[1.3fr_0.9fr]">
+                    <div className="relative overflow-hidden">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent" />
+                      <img src={brand.image} alt={p.name} loading="lazy" className="h-full w-full min-h-[320px] object-cover transition duration-700 group-hover:scale-105" />
                     </div>
-                  </div>
-                  <div className="lg:col-span-5 lg:[direction:ltr]">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{p.tagline}</p>
-                    <h3 className="mt-3 font-display text-4xl leading-[1.05] md:text-5xl">{p.name}</h3>
-                    <p className="mt-5 text-muted-foreground md:text-lg">{p.description}</p>
-                    <ul className="mt-8 space-y-3">
-                      {p.details.map((d) => (
-                        <li key={d} className="flex items-start gap-3 border-t border-black/10 pt-3 text-sm">
-                          <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: brand.accent }} />
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                    <Link
-                      to="/contact"
-                      className="group mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white hover:bg-ink/85"
-                    >
-                      Inquire about this product
-                      <ArrowUpRight className="h-4 w-4 hover-arrow" />
-                    </Link>
+                    <div className="flex flex-col justify-between gap-6 p-8">
+                      <div>
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{p.tagline}</p>
+                        <h3 className="mt-4 font-display text-4xl leading-[1.05] text-ink md:text-5xl">{p.name}</h3>
+                        <p className="mt-4 text-sm text-muted-foreground md:text-base">{p.description}</p>
+                      </div>
+                      <div className="grid gap-4">
+                        <div className="rounded-3xl bg-bone p-5">
+                          <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">Price</p>
+                          <p className="mt-3 text-3xl font-semibold text-ink">${p.priceUsd.toFixed(2)}</p>
+                          <p className="mt-1 text-sm text-muted-foreground">EUR {p.priceEur.toFixed(2)}</p>
+                        </div>
+                        <div className="rounded-3xl bg-bone p-5">
+                          <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">Quantity</p>
+                          <div className="mt-4 inline-flex items-center gap-3 rounded-full border border-black/10 bg-white p-1">
+                            <button
+                              type="button"
+                              onClick={() => handleQuantity(p, -1)}
+                              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-xl font-semibold text-ink transition hover:bg-black/5"
+                            >
+                              –
+                            </button>
+                            <span className="w-14 text-center text-lg font-semibold text-ink">{quantities[p.name]}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleQuantity(p, 1)}
+                              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-xl font-semibold text-ink transition hover:bg-black/5"
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleOrder(p)}
+                          className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-ink/90"
+                        >
+                          Submit order
+                          <ArrowUpRight className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </Reveal>
@@ -155,6 +194,17 @@ function BrandPage() {
           </div>
         </div>
       </section>
+
+      <OrderModal
+        open={openOrder}
+        onOpenChange={(open) => {
+          setOpenOrder(open);
+          if (!open) setActiveProduct(null);
+        }}
+        brandName={brand.name}
+        product={activeProduct}
+        quantity={activeProduct ? quantities[activeProduct.name] : 1}
+      />
 
       {/* TESTIMONIAL */}
       <section className="bg-ink py-28 text-white lg:py-36">

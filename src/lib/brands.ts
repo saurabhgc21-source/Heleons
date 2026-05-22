@@ -9,6 +9,8 @@ export type Product = {
   tagline: string;
   description: string;
   details: string[];
+  priceUsd: number;
+  priceEur: number;
 };
 
 export type Brand = {
@@ -55,6 +57,8 @@ export const BRANDS: Brand[] = [
           "Vitamin K2 (MK-7) for bone and arterial health",
           "Chelated minerals for superior absorption",
         ],
+        priceUsd: 34.99,
+        priceEur: 32.5,
       },
       {
         name: "NovaVit Immuno Shield",
@@ -65,6 +69,8 @@ export const BRANDS: Brand[] = [
           "2000 IU Vitamin D3 from lichen (vegan)",
           "Standardised elderberry extract 17%",
         ],
+        priceUsd: 28.5,
+        priceEur: 26.5,
       },
       {
         name: "NovaVit Endurance",
@@ -75,6 +81,8 @@ export const BRANDS: Brand[] = [
           "Magnesium bisglycinate 400mg",
           "NSF Certified for Sport",
         ],
+        priceUsd: 24.0,
+        priceEur: 22.0,
       },
     ],
     keywords: ["vitamins", "supplements", "immunity", "multivitamin", "wellness"],
@@ -105,6 +113,8 @@ export const BRANDS: Brand[] = [
           "Fragrance-free, allergen-free",
           "Suitable post-procedure",
         ],
+        priceUsd: 44.0,
+        priceEur: 40.0,
       },
       {
         name: "Pureskin Mineral SPF 50",
@@ -115,6 +125,8 @@ export const BRANDS: Brand[] = [
           "Reef-safe, biodegradable",
           "Tested across Fitzpatrick I–VI",
         ],
+        priceUsd: 36.0,
+        priceEur: 33.0,
       },
       {
         name: "Pureskin Calm Cleanser",
@@ -125,6 +137,8 @@ export const BRANDS: Brand[] = [
           "Removes SPF and makeup in one pass",
           "Dermatologically tested",
         ],
+        priceUsd: 29.0,
+        priceEur: 26.5,
       },
     ],
     keywords: ["skincare", "dermatology", "serum", "spf", "barrier cream"],
@@ -155,6 +169,8 @@ export const BRANDS: Brand[] = [
           "Mint-free option available",
           "Clinically proven 23% reduction in caries risk",
         ],
+        priceUsd: 8.99,
+        priceEur: 8.3,
       },
       {
         name: "Dentapro Sensitive Relief",
@@ -165,6 +181,8 @@ export const BRANDS: Brand[] = [
           "Dentist-recommended formula",
           "Gentle whitening polish",
         ],
+        priceUsd: 10.5,
+        priceEur: 9.75,
       },
       {
         name: "Dentapro Clinical Rinse",
@@ -175,6 +193,8 @@ export const BRANDS: Brand[] = [
           "Suitable for orthodontic patients",
           "Cool mint, no burn",
         ],
+        priceUsd: 12.9,
+        priceEur: 11.8,
       },
     ],
     keywords: ["toothpaste", "oral care", "dental", "mouthwash", "sensitivity"],
@@ -205,6 +225,8 @@ export const BRANDS: Brand[] = [
           "Awarded best-in-class by EU sleep panel 2024",
           "Suitable for nightly use",
         ],
+        priceUsd: 26.0,
+        priceEur: 24.0,
       },
       {
         name: "Calmrest Magnesium Glycinate",
@@ -215,6 +237,8 @@ export const BRANDS: Brand[] = [
           "Gentle on digestion",
           "Third-party purity tested",
         ],
+        priceUsd: 19.5,
+        priceEur: 18.0,
       },
       {
         name: "Calmrest Pillow Mist",
@@ -225,6 +249,8 @@ export const BRANDS: Brand[] = [
           "Recycled glass, refillable",
           "Made in small batches",
         ],
+        priceUsd: 22.0,
+        priceEur: 20.0,
       },
     ],
     keywords: ["sleep", "magnesium", "wellness", "stress", "relaxation"],
@@ -255,6 +281,8 @@ export const BRANDS: Brand[] = [
           "No artificial colours",
           "Pectin-based (vegetarian)",
         ],
+        priceUsd: 15.0,
+        priceEur: 13.5,
       },
       {
         name: "KidsGlow Omega-3 Drops",
@@ -265,6 +293,8 @@ export const BRANDS: Brand[] = [
           "Heavy-metal tested",
           "Ages 1+",
         ],
+        priceUsd: 18.5,
+        priceEur: 16.9,
       },
       {
         name: "KidsGlow Bone Builder",
@@ -275,6 +305,8 @@ export const BRANDS: Brand[] = [
           "Lactose-free",
           "Tropical fruit flavour",
         ],
+        priceUsd: 16.0,
+        priceEur: 14.5,
       },
     ],
     keywords: ["kids vitamins", "children nutrition", "omega 3", "calcium", "immunity"],

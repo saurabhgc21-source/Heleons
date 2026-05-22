@@ -68,6 +68,26 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/inquiry" && request.method === "POST") {
+      try {
+        const data = await request.json();
+        console.log("Received inquiry", JSON.stringify(data, null, 2));
+
+        return new Response(JSON.stringify({ status: "ok" }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      } catch (error) {
+        console.error("Inquiry submit failed", error);
+        return new Response(JSON.stringify({ status: "error", message: "Invalid submission." }), {
+          status: 400,
+          headers: { "content-type": "application/json" },
+        });
+      }
+    }
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

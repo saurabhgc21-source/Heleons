@@ -13,14 +13,16 @@ function BrandsIndex() {
         title="Our Brands — Vitala Global"
         description="Discover Vitala Global's family of trusted consumer healthcare brands: NovaVit, Pureskin, Dentapro, Calmrest and KidsGlow."
       />
-      <section className="bg-bone pt-40 pb-20 lg:pt-48">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
+      <section className="page-hero-panel relative overflow-hidden bg-ink text-white pt-40 pb-20 lg:pt-48">
+        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_rgba(140,220,64,0.18),_transparent_40%)]" />
+        <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
           <Reveal>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Our brands</p>
-            <h1 className="mt-4 max-w-5xl font-display text-6xl leading-[0.95] tracking-tight md:text-8xl">
+            <p className="page-hero-label">Our brands</p>
+            <div className="hero-accent-line" />
+            <h1 className="mt-6 max-w-5xl hero-headline text-6xl leading-[0.95] tracking-tight md:text-8xl">
               Five brands built for everyday health.
             </h1>
-            <p className="mt-8 max-w-xl text-pretty text-muted-foreground md:text-lg">
+            <p className="mt-8 max-w-xl text-base text-white/75 md:text-lg">
               Each brand has its own audience, formulation philosophy and design language. All share one quality system and one purpose.
             </p>
           </Reveal>

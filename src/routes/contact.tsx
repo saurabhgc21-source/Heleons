@@ -13,14 +13,16 @@ function Contact() {
   return (
     <>
       <Seo title="Request a Quote — Vitala Global" description="Request a quotation, product catalogue or distribution partnership with Vitala Global." />
-      <section className="bg-ink pt-40 pb-20 text-white lg:pt-48">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
+      <section className="page-hero-panel relative overflow-hidden bg-ink text-white pt-40 pb-20 lg:pt-48">
+        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_rgba(140,220,64,0.18),_transparent_40%)]" />
+        <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
           <Reveal>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">Contact · Request a quote</p>
-            <h1 className="mt-4 max-w-5xl font-display text-6xl leading-[0.95] md:text-8xl">
+            <p className="page-hero-label">Contact · Request a quote</p>
+            <div className="hero-accent-line" />
+            <h1 className="mt-6 max-w-5xl hero-headline text-6xl leading-[0.95] md:text-8xl">
               Let's talk.
             </h1>
-            <p className="mt-6 max-w-xl text-white/70 md:text-lg">
+            <p className="mt-6 max-w-xl text-white/75 md:text-lg">
               Tell us about your business and which of our brands you're interested in. Our partnership team replies within 48 hours.
             </p>
           </Reveal>
