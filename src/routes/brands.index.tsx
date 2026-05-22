@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { BRANDS } from "@/lib/brands";
+import { BRANDS, getBrandImage } from "@/lib/brands";
 import { Reveal } from "@/components/site/Reveal";
 import { Seo } from "@/lib/seo";
 
@@ -31,7 +31,9 @@ function BrandsIndex() {
 
       <section className="bg-white pb-28">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-          {BRANDS.map((b, i) => (
+          {BRANDS.map((b, i) => {
+            const brandImage = getBrandImage(b.image);
+            return (
             <Reveal key={b.slug} delay={(i % 2) * 0.08}>
               <Link
                 to="/brands/$slug"
@@ -40,7 +42,7 @@ function BrandsIndex() {
               >
                 <div className="lg:col-span-5 lg:[direction:ltr]">
                   <div className="aspect-[4/3] overflow-hidden rounded-md">
-                    <img src={b.image} alt={b.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
+                    <img src={brandImage} alt={b.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
                   </div>
                 </div>
                 <div className="flex flex-col justify-center lg:col-span-7 lg:[direction:ltr]">
@@ -54,7 +56,8 @@ function BrandsIndex() {
                 </div>
               </Link>
             </Reveal>
-          ))}
+          );
+          })}
         </div>
       </section>
     </>

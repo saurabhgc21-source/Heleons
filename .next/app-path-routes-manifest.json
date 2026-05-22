@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/brands/[slug]/page": "/brands/[slug]",
+  "/brands/page": "/brands",
+  "/contact/page": "/contact",
+  "/innovation/page": "/innovation",
+  "/page": "/",
+  "/sustainability/page": "/sustainability"
+}

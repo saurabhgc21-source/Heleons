@@ -24,7 +24,7 @@ function Innovation() {
       <section className="bg-white py-24">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-6 lg:grid-cols-2 lg:px-10">
           <Reveal>
-            <img src={lab} alt="Vitala research" loading="lazy" className="h-full w-full rounded-md object-cover" />
+            <img src={lab.src} alt="Vitala research" loading="lazy" className="h-full w-full rounded-md object-cover" />
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col justify-center">
             <p className="font-display text-4xl leading-[1.1] md:text-5xl">

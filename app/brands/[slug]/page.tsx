@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { Seo } from "@/lib/seo";
-import { BRANDS } from "@/lib/brands";
+import { BRANDS, getBrandImage } from "@/lib/brands";
 
 type Props = {
   params: { slug: string };
@@ -18,7 +18,7 @@ export default function BrandPage({ params }: Props) {
     notFound();
   }
 
-  const brandImage = typeof brand.image === "string" ? brand.image : brand.image.src;
+  const brandImage = getBrandImage(brand.image);
 
   return (
     <>

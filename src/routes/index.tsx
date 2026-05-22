@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { ArrowUpRight, Globe2, Leaf, FlaskConical, ShieldCheck } from "lucide-react";
 import { VideoHero } from "@/components/site/VideoHero";
 import { Reveal } from "@/components/site/Reveal";
-import { BRANDS } from "@/lib/brands";
+import { BRANDS, getBrandImage } from "@/lib/brands";
 import { Seo } from "@/lib/seo";
 import wellbeing from "@/assets/people-wellbeing.jpg";
 import lab from "@/assets/lab-research.jpg";
@@ -103,7 +103,10 @@ function Home() {
           </div>
 
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {BRANDS.map((b, i) => (
+            {BRANDS.map((b, i) => {
+              const brandImage = getBrandImage(b.image);
+
+              return (
               <Reveal key={b.slug} delay={i * 0.06}>
                 <Link
                   to="/brands/$slug"
@@ -112,7 +115,7 @@ function Home() {
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <img
-                      src={b.image}
+                      src={brandImage}
                       alt={`${b.name} — ${b.category}`}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
@@ -132,7 +135,8 @@ function Home() {
                   </div>
                 </Link>
               </Reveal>
-            ))}
+            );
+          })}
           </div>
         </div>
       </section>
@@ -140,7 +144,7 @@ function Home() {
       {/* Parallax image / quote */}
       <section ref={ref} className="relative h-[80vh] overflow-hidden bg-bone">
         <motion.div style={{ y }} className="absolute inset-0 -top-[10%] -bottom-[10%]">
-          <img src={wellbeing} alt="People we serve" className="h-full w-full object-cover" loading="lazy" />
+          <img src={wellbeing.src} alt="People we serve" className="h-full w-full object-cover" loading="lazy" />
         </motion.div>
         <div className="absolute inset-0 bg-black/30" />
         <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-6 pb-20 text-white lg:px-10 lg:pb-28">
@@ -159,7 +163,7 @@ function Home() {
         <div className="mx-auto grid max-w-[1400px] gap-16 px-6 lg:grid-cols-2 lg:px-10">
           <Reveal>
             <div className="overflow-hidden rounded-md">
-              <img src={lab} alt="Vitala research lab" loading="lazy" className="h-full w-full object-cover" />
+              <img src={lab.src} alt="Vitala research lab" loading="lazy" className="h-full w-full object-cover" />
             </div>
           </Reveal>
           <Reveal delay={0.15} className="flex flex-col justify-center">

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, ChevronRight, Quote } from "lucide-react";
-import { BRANDS, getBrand, type Brand, type Product } from "@/lib/brands";
+import { BRANDS, getBrand, getBrandImage, type Brand, type Product } from "@/lib/brands";
 import { OrderModal } from "@/components/site/OrderModal";
 import { Reveal } from "@/components/site/Reveal";
 import { Seo } from "@/lib/seo";
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/brands/$slug")({
 
 function BrandPage() {
   const { brand } = Route.useLoaderData() as { brand: Brand };
+  const brandImage = getBrandImage(brand.image);
   const [openOrder, setOpenOrder] = useState(false);
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [quantities, setQuantities] = useState<Record<string, number>>(
@@ -40,7 +41,7 @@ function BrandPage() {
       <Seo
         title={`${brand.name} — ${brand.category} | Vitala Global`}
         description={brand.description}
-        ogImage={brand.image}
+        ogImage={brandImage}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Brand",
@@ -56,7 +57,7 @@ function BrandPage() {
       <section className="relative h-[100svh] min-h-[640px] overflow-hidden bg-ink text-white">
         <video
           src={brand.heroVideo}
-          poster={brand.image}
+          poster={brandImage}
           autoPlay
           muted
           loop
@@ -143,7 +144,7 @@ function BrandPage() {
                   <div className="grid gap-6 lg:grid-cols-[1.3fr_0.9fr]">
                     <div className="relative overflow-hidden">
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent" />
-                      <img src={brand.image} alt={p.name} loading="lazy" className="h-full w-full min-h-[320px] object-cover transition duration-700 group-hover:scale-105" />
+                      <img src={brandImage} alt={p.name} loading="lazy" className="h-full w-full min-h-[320px] object-cover transition duration-700 group-hover:scale-105" />
                     </div>
                     <div className="flex flex-col justify-between gap-6 p-8">
                       <div>
@@ -252,17 +253,20 @@ function BrandPage() {
             <h3 className="mt-3 font-display text-4xl md:text-5xl">Other brands by Vitala</h3>
           </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {BRANDS.filter((b) => b.slug !== brand.slug).map((b) => (
-              <Link key={b.slug} to="/brands/$slug" params={{ slug: b.slug }} className="group block overflow-hidden rounded-md bg-white ring-1 ring-black/5 transition-all hover:-translate-y-1 hover:shadow-xl">
+            {BRANDS.filter((b) => b.slug !== brand.slug).map((b) => {
+              const otherBrandImage = getBrandImage(b.image);
+              return (
+                <Link key={b.slug} to="/brands/$slug" params={{ slug: b.slug }} className="group block overflow-hidden rounded-md bg-white ring-1 ring-black/5 transition-all hover:-translate-y-1 hover:shadow-xl">
                 <div className="aspect-[4/3] overflow-hidden">
-                  <img src={b.image} alt={b.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <img src={otherBrandImage} alt={b.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
                 <div className="p-5">
                   <p className="font-display text-2xl">{b.name}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{b.category}</p>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

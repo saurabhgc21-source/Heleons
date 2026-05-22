@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { VideoHero } from "@/components/site/VideoHero";
 import { Reveal } from "@/components/site/Reveal";
 import { Seo } from "@/lib/seo";
-import { BRANDS } from "@/lib/brands";
+import { BRANDS, getBrandImage } from "@/lib/brands";
 
 const STATS = [
   { k: "38", v: "markets worldwide" },
@@ -86,7 +86,7 @@ export default function Home() {
 
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {BRANDS.map((brand) => {
-              const brandImage = typeof brand.image === "string" ? brand.image : brand.image.src;
+              const brandImage = getBrandImage(brand.image);
 
               return (
                 <Reveal key={brand.slug} delay={0.06}>

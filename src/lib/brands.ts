@@ -14,6 +14,8 @@ export type Product = {
   priceEur: number;
 };
 
+export type BrandImage = string | StaticImageData;
+
 export type Brand = {
   slug: string;
   name: string;
@@ -22,7 +24,7 @@ export type Brand = {
   tagline: string;
   short: string;
   description: string;
-  image: string;
+  image: BrandImage;
   accent: string; // hex used for brand accent
   heroVideo: string;
   story: string;
@@ -30,6 +32,10 @@ export type Brand = {
   products: Product[];
   keywords: string[];
 };
+
+export function getBrandImage(image: BrandImage) {
+  return typeof image === "string" ? image : image.src;
+}
 
 export const BRANDS: Brand[] = [
   {
