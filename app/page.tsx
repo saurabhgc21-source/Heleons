@@ -85,23 +85,26 @@ export default function Home() {
           </div>
 
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {BRANDS.map((brand) => (
-              <Reveal key={brand.slug} delay={0.06}>
-                <Link href={`/brands/${brand.slug}`} className="group block overflow-hidden rounded-md bg-white/[0.03] ring-1 ring-white/10 transition-all hover:ring-white/30">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img
-                      src={brand.image}
-                      alt={`${brand.name} — ${brand.category}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent" />
-                    <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] uppercase tracking-[0.15em] backdrop-blur">
-                      <span className="h-1.5 w-1.5 rounded-full" style={{ background: brand.accent }} />
-                      {brand.category}
+            {BRANDS.map((brand) => {
+              const brandImage = typeof brand.image === "string" ? brand.image : brand.image.src;
+
+              return (
+                <Reveal key={brand.slug} delay={0.06}>
+                  <Link href={`/brands/${brand.slug}`} className="group block overflow-hidden rounded-md bg-white/[0.03] ring-1 ring-white/10 transition-all hover:ring-white/30">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src={brandImage}
+                        alt={`${brand.name} — ${brand.category}`}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent" />
+                      <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] uppercase tracking-[0.15em] backdrop-blur">
+                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: brand.accent }} />
+                        {brand.category}
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-start justify-between gap-4 p-6">
+                    <div className="flex items-start justify-between gap-4 p-6">
                     <div>
                       <p className="font-display text-3xl">{brand.name}</p>
                       <p className="mt-1 text-sm text-white/60">{brand.tagline}</p>
@@ -110,7 +113,7 @@ export default function Home() {
                   </div>
                 </Link>
               </Reveal>
-            ))}
+            )})}
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import novavit from "@/assets/brand-novavit.jpg";
 import pureskin from "@/assets/brand-pureskin.jpg";
 import dentapro from "@/assets/brand-dentapro.jpg";
@@ -40,7 +41,7 @@ export const BRANDS: Brand[] = [
     short: "Daily vitamins and mineral complexes formulated by clinicians.",
     description:
       "NovaVit blends pharmaceutical-grade actives with rigorously tested bioavailability — built for people who refuse to compromise on what they put in their body.",
-    image: novavit,
+    image: novavit.src,
     accent: "#C9FF3B",
     heroVideo:
       "https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4",
@@ -96,7 +97,7 @@ export const BRANDS: Brand[] = [
     short: "Dermatologist-developed serums, cleansers and barrier creams.",
     description:
       "Pureskin sits at the intersection of dermatology and luxury — minimal formulas, maximal evidence, designed for sensitive and reactive skin.",
-    image: pureskin,
+    image: pureskin.src,
     accent: "#E8D8C3",
     heroVideo:
       "https://videos.pexels.com/video-files/3997798/3997798-uhd_2560_1440_25fps.mp4",
@@ -152,7 +153,7 @@ export const BRANDS: Brand[] = [
     short: "Toothpastes, rinses and interdental care developed with dentists.",
     description:
       "Dentapro pairs enamel-safe abrasives with active fluoride chemistry, formulated alongside a network of 400 practising dentists across Europe and Asia.",
-    image: dentapro,
+    image: dentapro.src,
     accent: "#9FD4FF",
     heroVideo:
       "https://videos.pexels.com/video-files/4124482/4124482-uhd_2560_1440_25fps.mp4",
@@ -208,7 +209,7 @@ export const BRANDS: Brand[] = [
     short: "Sleep aids, magnesium and mindful evening rituals.",
     description:
       "Calmrest formulates non-habit-forming sleep support — botanical extracts, micronised magnesium and quiet rituals that work with the body, not against it.",
-    image: calmrest,
+    image: calmrest.src,
     accent: "#E2C2FF",
     heroVideo:
       "https://videos.pexels.com/video-files/3199284/3199284-uhd_2560_1440_25fps.mp4",
@@ -264,7 +265,7 @@ export const BRANDS: Brand[] = [
     short: "Pediatrician-developed vitamins and nutrition for kids 3–12.",
     description:
       "KidsGlow makes the daily essentials children actually need — built with paediatricians, made for parents who read labels.",
-    image: kidsglow,
+    image: kidsglow.src,
     accent: "#FFB8A8",
     heroVideo:
       "https://videos.pexels.com/video-files/3195394/3195394-uhd_2560_1440_25fps.mp4",

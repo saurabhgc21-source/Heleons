@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/about/page": "app/about/page.js",
+  "/brands/[slug]/page": "app/brands/[slug]/page.js",
+  "/brands/page": "app/brands/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/innovation/page": "app/innovation/page.js",
+  "/page": "app/page.js",
+  "/sustainability/page": "app/sustainability/page.js"
+}

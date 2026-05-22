@@ -18,17 +18,19 @@ export default function BrandPage({ params }: Props) {
     notFound();
   }
 
+  const brandImage = typeof brand.image === "string" ? brand.image : brand.image.src;
+
   return (
     <>
       <Seo
         title={`${brand.name} — ${brand.category} | Vitala Global`}
         description={brand.description}
-        ogImage={brand.image}
+        ogImage={brandImage}
       />
 
       <section className="relative overflow-hidden bg-ink text-white">
         <div className="absolute inset-0 opacity-30">
-          <img src={brand.image} alt={brand.name} className="h-full w-full object-cover" />
+          <img src={brandImage} alt={brand.name} className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-black/60" />
         </div>
         <div className="relative z-10 mx-auto max-w-[1200px] px-6 py-24 lg:px-10 lg:py-32">
