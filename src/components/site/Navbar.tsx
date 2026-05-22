@@ -1,4 +1,7 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -19,6 +22,7 @@ const groupedBrandsByCategory = BRANDS.reduce<Record<string, Brand[]>>((acc, bra
 }, {});
 
 export function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -40,7 +44,7 @@ export function Navbar() {
       onMouseLeave={() => setMegaOpen(false)}
     >
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-6 lg:px-10">
-        <Link to="/" className="flex items-center gap-2 group">
+        <Link href="/" className="flex items-center gap-2 group">
           <span className="grid h-7 w-7 place-items-center rounded-sm bg-ink text-white font-display text-lg leading-none">v</span>
           <span className={`font-display text-2xl tracking-tight transition-colors duration-500 ${
             scrolled || megaOpen ? "text-ink" : "text-white"
@@ -51,26 +55,28 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
-          {NAV.map((item) => (
-            <div
-              key={item.to}
-              className="relative"
-              onMouseEnter={() => setMegaOpen(item.mega ?? false)}
-            >
-              <Link
-                to={item.to}
-                className={`nav-link ${scrolled || megaOpen ? "text-ink/80 hover:text-ink" : "text-white/80 hover:text-white"}`}
-                activeProps={{ className: "active" }}
+          {NAV.map((item) => {
+            const active = pathname === item.to || (item.to === "/brands" && pathname?.startsWith("/brands"));
+            return (
+              <div
+                key={item.to}
+                className="relative"
+                onMouseEnter={() => setMegaOpen(item.mega ?? false)}
               >
-                {item.label}
-              </Link>
-            </div>
-          ))}
+                <Link
+                  href={item.to}
+                  className={`nav-link ${scrolled || megaOpen ? "text-ink/80 hover:text-ink" : "text-white/80 hover:text-white"} ${active ? "active text-ink" : ""}`}
+                >
+                  {item.label}
+                </Link>
+              </div>
+            );
+          })}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
           <Link
-            to="/contact"
+            href="/contact"
             className="nav-cta"
           >
             Request a quote
@@ -103,7 +109,7 @@ export function Navbar() {
                 <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Our brands</p>
                 <h3 className="mt-3 font-display text-3xl text-balance">A family of brands trusted in 38 markets.</h3>
                 <Link
-                  to="/brands"
+                  href="/brands"
                   className="group mt-6 inline-flex items-center gap-2 text-sm font-medium"
                 >
                   See all brands
@@ -118,8 +124,7 @@ export function Navbar() {
                       {brands.map((brand) => (
                         <Link
                           key={brand.slug}
-                          to="/brands/$slug"
-                          params={{ slug: brand.slug }}
+                          href={`/brands/${brand.slug}`}
                           onClick={() => setMegaOpen(false)}
                           className="group block rounded-2xl border border-black/10 bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lg"
                         >
@@ -153,7 +158,7 @@ export function Navbar() {
               {NAV.map((item) => (
                 <Link
                   key={item.to}
-                  to={item.to}
+                  href={item.to}
                   onClick={() => setMobileOpen(false)}
                   className="nav-link block py-3 font-display text-2xl text-ink"
                 >
@@ -164,8 +169,7 @@ export function Navbar() {
                 {BRANDS.map((b) => (
                   <Link
                     key={b.slug}
-                    to="/brands/$slug"
-                    params={{ slug: b.slug }}
+                    href={`/brands/${b.slug}`}
                     onClick={() => setMobileOpen(false)}
                     className="rounded-md border border-black/10 p-3 text-sm"
                   >

@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { BRANDS } from "@/lib/brands";
 import { ArrowUpRight } from "lucide-react";
 
@@ -13,13 +12,13 @@ export function Footer() {
               <br />
               <span className="text-lime">with humanity.</span>
             </p>
-            <Link
-              to="/contact"
+            <a
+              href="/contact"
               className="group mt-10 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm hover:bg-white hover:text-ink transition-colors"
             >
               Partner with us
               <ArrowUpRight className="h-4 w-4 hover-arrow" />
-            </Link>
+            </a>
           </div>
           <div className="grid grid-cols-2 gap-10 lg:col-span-7 lg:grid-cols-4">
             <FooterCol title="Company" links={[
